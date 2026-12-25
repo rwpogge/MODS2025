@@ -41,6 +41,7 @@ Modification History
  * 2026 May 12 - header tweaks from shared-risk partner observing [rwp/osu]
  * 2026 Sep 23 - remove HIERARCH AZCAM-HEAD from header, misuse of HIERARCH [rwp/osu]
  * 2026 Dec 23 - added checksum=True to writeto() to generate CHECKSUM and DATASUM keywords [rwp/osu]
+ * 2026 Dec 24 - added repoDelay parameter to config [rwp/osu]
 '''
 
 import os
@@ -66,6 +67,10 @@ from astropy.table import Table
 from astropy import units as u
 from astropy.coordinates import SkyCoord, EarthLocation, Angle
 from astropy.time import Time, TimeDelta
+
+# sleep function
+
+from time import sleep
 
 # pathlib for path handling
 
@@ -902,8 +907,13 @@ def modsFITSProc(fitsFile):
         hdu.close()
             
     # Copy the processed FITS file to the LBTO new data repository which 
-    # stages it for ingestion in the LBTO data archive
+    # stages it for ingestion in the LBTO data archive. If set, wait
+    # repoDelay seconds between hdu.close() above and shutil.copyfile()
+    # to allow the large FITS file time write to complete.
 
+    if repoDelay > 0.0:
+        sleep(repoDelay)
+        
     try:
         shutil.copyfile(str(procFile),str(repoFile))
         logger.info(f"Processed image {baseName} copied to {repoDir}")
@@ -1003,6 +1013,13 @@ if cfg["debug"]:
 else:
     logLevel = logging.INFO
     
+# repository transfer delay time between FITS writeto() and repo copyfile()
+
+if cfg["repoDelay"]:
+    repoDelay = 0.0
+else:
+    repoDelay = cfg["repoDelay"]
+
 # Start the runtime logger: {modsID}dm.ccyymm.txt
 
 logFile = str(Path(logDir) / f"{modsID}dm.{obsDate()}.txt")
