@@ -1,13 +1,14 @@
 # dataMan Release Notes
 
-**Latest Version: v1.3.0, 2026 Dec 24**
+**Latest Version: v1.3.1, 2026 Dec 24**
 
 ## Released Versions (v1.0 and later)
 
-### 2026 Dec 23 - v1.3.0
+### 2026 Dec 24 - v1.3.1
  * Adding `CHECKSUM` and `DATASUM` FITS checksum testing following the 
 [Astropy FITS Verification guide](https://docs.astropy.org/en/stable/io/fits/usage/verification.html) by adding the `checksum=True` argument to `writeto()` method
  on creation of the processed FITS file to be transfered to the repository..
+ * Added `repoDelay` parameter to the .ini files in `Config` and in `dataMan.py` to allow adding a brief time delay between the `hdu.writeto()` to create the processed MEF file and `shutil.copyfile()` that copies it to the NFS-mounted repository directory.
 
 
 ### 2026 Sept 23 - v1.2.5

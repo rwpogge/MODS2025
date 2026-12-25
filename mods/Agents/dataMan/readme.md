@@ -1,6 +1,6 @@
 # dataMan - MODS Data Manager
 
-**Updated: 2026 Dec 23 [rwp/osu]**
+**Updated: 2026 Dec 24 [rwp/osu]**
 
 See the [Release Notes](releases.md) for details.
 
