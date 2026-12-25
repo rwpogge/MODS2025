@@ -6,7 +6,7 @@
 
 ### 2026 Dec 23 - v1.3.1
  * Adding `CHECKSUM` and `DATASUM` FITS checksum testing following the 
-[Astropy FITS Checksum guide](https://docs.astropy.org/en/stable/io/fits/usage/verification.html) by adding the `checksum=True` argument to `writeto()` method
+[Astropy FITS Verification guide](https://docs.astropy.org/en/stable/io/fits/usage/verification.html) by adding the `checksum=True` argument to `writeto()` method
  on creation of the processed FITS file to be transfered to the repository..
 
 
