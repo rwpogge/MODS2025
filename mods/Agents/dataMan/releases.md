@@ -1,10 +1,10 @@
 # dataMan Release Notes
 
-**Latest Version: v1.3.1, 2026 Dec 24**
+**Latest Version: v1.3.0, 2026 Dec 24**
 
 ## Released Versions (v1.0 and later)
 
-### 2026 Dec 23 - v1.3.1
+### 2026 Dec 23 - v1.3.0
  * Adding `CHECKSUM` and `DATASUM` FITS checksum testing following the 
 [Astropy FITS Verification guide](https://docs.astropy.org/en/stable/io/fits/usage/verification.html) by adding the `checksum=True` argument to `writeto()` method
  on creation of the processed FITS file to be transfered to the repository..
