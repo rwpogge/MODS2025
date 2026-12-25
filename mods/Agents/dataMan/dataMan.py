@@ -40,6 +40,7 @@ Modification History
  * 2026 Apr 24 - LBTO Archive wants IMAGETYP to always be uppercase, whatever [rwp/osu]
  * 2026 May 12 - header tweaks from shared-risk partner observing [rwp/osu]
  * 2026 Sep 23 - remove HIERARCH AZCAM-HEAD from header, misuse of HIERARCH [rwp/osu]
+ * 2026 Dec 23 - added checksum=True to writeto() to generate CHECKSUM and DATASUM keywords [rwp/osu]
 '''
 
 import os
@@ -892,7 +893,7 @@ def modsFITSProc(fitsFile):
     # Write out the processed FITS file to the procPath and close it
 
     try:
-        hdu.writeto(str(procFile))
+        hdu.writeto(str(procFile),checksum=True)
         hdu.close()
         logger.info(f"Processed image {baseName} written to {str(procPath)}")
     except Exception as err:

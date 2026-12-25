@@ -1,6 +1,6 @@
 # dataMan - MODS Data Manager
 
-**Updated: 2026 Sept 23 [rwp/osu]**
+**Updated: 2026 Dec 23 [rwp/osu]**
 
 See the [Release Notes](releases.md) for details.
 
@@ -109,4 +109,13 @@ standard deviations.
 The resulting image is appended to the MEF File as the MERGED extension.
 This can be used for target acquisition and examined for quick-look
 2d or 1d data examination.
-    
+
+#### FITS Checksums
+
+While not formally part of the FITS standard, the North American FITS
+committee has reviewed the FITS Checksum Keyword Convention and recognizes
+the `CHECKSUM` and `DATASUM` keywords convention for possible adoption
+in the FITS standard.
+
+We follow the [Astropy FITS Verification Guide](https://docs.astropy.org/en/stable/io/fits/usage/verification.html) and add the final FITS files with HDU
+containing both using the `checksum=True` option of the `astropy.io.fits.writeto()` method.
