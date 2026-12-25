@@ -117,5 +117,5 @@ committee has reviewed the FITS Checksum Keyword Convention and recognizes
 the `CHECKSUM` and `DATASUM` keywords convention for possible adoption
 in the FITS standard.
 
-We follow the [Astropy FITS Verification Guide](https://docs.astropy.org/en/stable/io/fits/usage/verification.html) and add the final FITS files with HDU
+We follow the <a href="https://docs.astropy.org/en/stable/io/fits/usage/verification.html" target="_blank" rel="noopener noreferrer">Astropy FITS Verification guide</a> and add the final FITS files with HDU
 containing both using the `checksum=True` option of the `astropy.io.fits.writeto()` method.
